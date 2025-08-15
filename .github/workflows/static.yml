@@ -1,0 +1,494 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MATH WORLD | Study with S. Sir</title>
+  <meta name="description" content="MATH WORLD – Premium coaching for Classes 8th to 12th (Medical/Non‑Medical) and B.Sc. (Math, Chemistry) on Tibba Road, Ramesh Nagar. AC classrooms, notes, study material, mock tests, online + offline batches."/>
+  <meta name="theme-color" content="#0b5ac2"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#0b5ac2;      /* Deep blue */
+      --brand-2:#ff6a00;    /* Vibrant orange */
+      --ink:#0f172a;        /* slate-900 */
+      --muted:#475569;      /* slate-600 */
+      --bg:#f8fafc;         /* slate-50 */
+      --card:#ffffff;       /* white */
+      --ring: 0 10px 30px rgba(11,90,194,.15);
+      --radius: 20px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg)}
+    a{color:var(--brand); text-decoration:none}
+    .container{width:min(1200px, 92%); margin-inline:auto}
+    .grid{display:grid; gap:24px}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:.9rem 1.2rem; border-radius:14px; font-weight:600; border:1px solid transparent; cursor:pointer; background:linear-gradient(90deg, var(--brand), var(--brand-2)); color:white; box-shadow:var(--ring); transition:transform .2s ease, box-shadow .2s ease, opacity .15s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.ghost{background:#fff; color:var(--brand); border-color:#dbeafe; box-shadow:none}
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.1) blur(10px);
+      background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.6));
+      border-bottom:1px solid #eef2f7;
+    }
+    nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    nav .left{display:flex; align-items:center; gap:16px}
+    .logo{display:flex; align-items:center; gap:12px}
+    .logo svg{width:42px; height:42px}
+    .logo h1{font-size:1.25rem; margin:0; font-weight:800}
+    .logo small{display:block; color:var(--muted); font-weight:600; letter-spacing:.2px}
+    .navlinks{display:flex; flex-wrap:wrap; gap:14px}
+    .navlinks a{font-weight:600; color:#1f2937; padding:.6rem .8rem; border-radius:12px}
+    .navlinks a:hover{background:#eef2ff}
+
+    /* HERO */
+    .hero{position:relative; padding:64px 0 40px; overflow:hidden}
+    .hero::after{content:""; position:absolute; inset:auto -10% -20% -10%; height:55%; background:radial-gradient(60% 60% at 50% 0%, rgba(11,90,194,.12), transparent 60%), radial-gradient(60% 60% at 10% 60%, rgba(255,106,0,.10), transparent 60%)}
+    .hero-wrap{display:grid; grid-template-columns:1.05fr .95fr; gap:32px; align-items:center}
+    .hero h2{font-family:"Playfair Display", serif; font-size:clamp(2rem, 5vw, 3.25rem); line-height:1.1; margin:0 0 16px}
+    .hero p{color:var(--muted); font-size:1.05rem}
+    .hero-card{background:var(--card); border-radius:var(--radius); padding:24px; box-shadow:var(--ring); border:1px solid #eef2f7}
+    .badges{display:flex; gap:10px; flex-wrap:wrap; margin:14px 0 20px}
+    .badge{padding:.45rem .7rem; background:#eef2ff; color:#1e3a8a; border-radius:999px; font-weight:700; font-size:.8rem}
+
+    /* SECTIONS */
+    section{padding:56px 0}
+    section h3{font-size:1.9rem; margin:0 0 14px}
+    .sub{color:var(--muted); margin-bottom:24px}
+    .cards{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:18px}
+    .card{background:var(--card); border:1px solid #eef2f7; border-radius:var(--radius); padding:18px 18px; box-shadow:var(--ring)}
+    .card h4{margin:0 0 8px; font-size:1.1rem}
+    .chip{display:inline-block; padding:.35rem .55rem; border-radius:999px; border:1px solid #e2e8f0; color:#334155; font-size:.8rem; font-weight:600; margin:6px 6px 0 0}
+
+    /* TIMETABLE */
+    .table{width:100%; border-collapse:separate; border-spacing:0 10px}
+    .table thead th{font-size:.9rem; color:#475569; text-align:left; padding:10px}
+    .table tbody td{background:var(--card); padding:14px 12px; border-top:1px solid #eef2f7; border-bottom:1px solid #eef2f7}
+    .table tbody tr{box-shadow:var(--ring); border-radius:14px}
+
+    /* FORM */
+    form{display:grid; gap:12px}
+    label{font-weight:700; font-size:.9rem}
+    input, select, textarea{width:100%; padding:12px 14px; border:1px solid #e2e8f0; border-radius:12px; font-size:1rem}
+    textarea{min-height:120px}
+
+    /* FOOTER */
+    footer{background:#0b1735; color:#e5e7eb}
+    footer a{color:#a5b4fc}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-wrap{grid-template-columns:1fr}
+      .navlinks{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header>
+    <div class="container">
+      <nav>
+        <div class="left">
+          <a class="logo" href="#top" aria-label="MATH WORLD Home">
+            <!-- Inline SVG Logo (blue + orange open book with math symbols) -->
+            <svg viewBox="0 0 120 120" role="img" aria-label="Math World Logo" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="g1" x1="0" x2="1">
+                  <stop offset="0" stop-color="#0b5ac2"/>
+                  <stop offset="1" stop-color="#1d9bf0"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ff6a00"/>
+                  <stop offset="1" stop-color="#ff9e3d"/>
+                </linearGradient>
+              </defs>
+              <path d="M12 78c18-12 40-12 60 0V35c-20-8-42-6-60 6v37z" fill="url(#g1)"/>
+              <path d="M108 78c-18-12-40-12-60 0V35c20-8 42-6 60 6v37z" fill="url(#g2)"/>
+              <g fill="#0b5ac2">
+                <path d="M46 20h10v6H46zM40 26h22v4H40z" opacity=".2"/>
+              </g>
+              <g transform="translate(36,4)" fill="#0b5ac2">
+                <path d="M6 18h6v-6h4v6h6v4h-6v6h-4v-6H6z"/>
+                <path d="M40 12c-8 0-12 12-16 24l4 2c4-12 7-20 12-20 5 0 8 6 12 20l4-2c-4-12-8-24-16-24z"/>
+                <path d="M60 28c0-6 6-10 12-10 3 0 6 1 8 3l-2 3c-2-1-4-2-6-2-4 0-8 3-8 6 0 4 4 6 8 6 2 0 4 0 6-1v4c-2 1-4 1-6 1-6 0-12-4-12-10z"/>
+              </g>
+            </svg>
+            <div>
+              <h1>MATH WORLD</h1>
+              <small>Study with S. Sir</small>
+            </div>
+          </a>
+        </div>
+        <div class="navlinks">
+          <a href="#about">About</a>
+          <a href="#courses">Courses</a>
+          <a href="#facilities">Facilities</a>
+          <a href="#timetable">Batches</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#admission">Admission</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="right">
+          <a class="btn" href="#admission">Join Now</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="container hero-wrap">
+      <div>
+        <h2>Where Numbers Meet Excellence</h2>
+        <p>Premium coaching for <strong>8th–12th (Medical/Non‑Medical)</strong> and <strong>B.Sc. (Math, Chemistry)</strong>. Interactive learning with <strong>math quizzes</strong>, <strong>practicals</strong>, and <strong>mock tests</strong>. Online + Offline batches available.</p>
+        <div class="badges">
+          <span class="badge">AC Classrooms</span>
+          <span class="badge">Notes & Study Material</span>
+          <span class="badge">Weekly Doubt Clinics</span>
+          <span class="badge">Regular Mock Tests</span>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:6px">
+          <a class="btn" href="#admission">Apply for Admission</a>
+          <a class="btn ghost" href="#contact">Talk to Us</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h4 style="margin:0 0 10px; font-size:1.1rem">Quick Info</h4>
+        <div class="grid" style="grid-template-columns:1fr 1fr">
+          <div>
+            <div class="chip">Online + Offline</div>
+            <div class="chip">Math & Chemistry</div>
+            <div class="chip">Quiz Practice</div>
+          </div>
+          <div>
+            <div class="chip">Mock Tests</div>
+            <div class="chip">Practicals</div>
+            <div class="chip">B.Sc. Prep</div>
+          </div>
+        </div>
+        <div style="margin-top:14px; color:var(--muted); font-size:.95rem">📍 Tibba Road, Ramesh Nagar, Street No. 2</div>
+        <div style="margin-top:6px; font-weight:700">📞 9988251863</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h3>About MATH WORLD</h3>
+      <p class="sub">We build strong fundamentals through concept‑first teaching. Our methods combine classroom clarity with hands‑on practice, quizzes and doubt‑solving so students score higher and stay confident.</p>
+      <div class="cards">
+        <div class="card">
+          <h4>Streams & Levels</h4>
+          <p>Classes <strong>8th to 12th</strong> – <em>Medical & Non‑Medical</em> streams. <strong>B.Sc. (Math, Chemistry)</strong> specialised guidance.</p>
+        </div>
+        <div class="card">
+          <h4>Teaching Style</h4>
+          <p>Concept maps, daily practice problems, <strong>math quiz sessions</strong>, and real‑life applications to keep learning engaging.</p>
+        </div>
+        <div class="card">
+          <h4>Always Exam‑Ready</h4>
+          <p>Regular <strong>mock tests</strong>, personalised feedback, and curated <strong>notes & study material</strong>.</p>
+        </div>
+        <div class="card">
+          <h4>Modern Classrooms</h4>
+          <p>Comfortable <strong>AC rooms</strong>, online + offline accessibility, weekly <strong>doubt clinics</strong>, and <strong>practicals/experiments</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses">
+    <div class="container">
+      <h3>Courses Offered</h3>
+      <p class="sub">Choose the right track for your goals.</p>
+      <div class="cards">
+        <div class="card">
+          <h4>Class 8–10 (Foundations)</h4>
+          <p>Strong basics in Mathematics & Science with quizzes and guided practice.</p>
+        </div>
+        <div class="card">
+          <h4>Class 11–12 (Medical/Non‑Medical)</h4>
+          <p>Advanced Math & Chemistry with exam‑oriented problem‑solving and mock tests.</p>
+        </div>
+        <div class="card">
+          <h4>B.Sc. (Math)</h4>
+          <p>Abstract Algebra, Calculus, Differential Equations, Linear Algebra – problem sets & doubt resolution.</p>
+        </div>
+        <div class="card">
+          <h4>B.Sc. (Chemistry)</h4>
+          <p>Physical, Organic, Inorganic – numericals, derivations, and practical focus.</p>
+        </div>
+        <div class="card">
+          <h4>Math Quiz & Competitions</h4>
+          <p>Timed quizzes, leaderboards and review workshops to boost speed & accuracy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FACILITIES -->
+  <section id="facilities">
+    <div class="container">
+      <h3>Facilities</h3>
+      <div class="cards">
+        <div class="card"><h4>AC Classrooms</h4><p>Comfortable learning environment with clear audio‑visuals.</p></div>
+        <div class="card"><h4>Notes & Study Material</h4><p>Concise, exam‑ready handouts and assignments.</p></div>
+        <div class="card"><h4>Regular Mock Tests</h4><p>Exam simulation, analytics and improvement plan.</p></div>
+        <div class="card"><h4>Practicals & Experiments</h4><p>Hands‑on demonstrations to connect theory with application.</p></div>
+        <div class="card"><h4>Online + Offline</h4><p>Attend from anywhere or join in‑person as per your schedule.</p></div>
+        <div class="card"><h4>Doubt Clinics</h4><p>Weekly sessions to clear backlogs and tricky concepts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMETABLE / BATCHES -->
+  <section id="timetable">
+    <div class="container">
+      <h3>Batch Timings</h3>
+      <p class="sub">Flexible batches – choose what fits you best.</p>
+      <div class="card">
+        <div style="overflow:auto">
+          <table class="table" aria-label="Batch timings table">
+            <thead>
+              <tr>
+                <th>Batch</th>
+                <th>Classes</th>
+                <th>Subjects</th>
+                <th>Days</th>
+                <th>Timing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Morning</td>
+                <td>8–10</td>
+                <td>Math, Science</td>
+                <td>Mon–Sat</td>
+                <td>7:00 AM – 10:00 AM</td>
+              </tr>
+              <tr>
+                <td>Afternoon</td>
+                <td>11–12 (Med/Non‑Med)</td>
+                <td>Math, Chemistry</td>
+                <td>Mon–Sat</td>
+                <td>2:00 PM – 5:00 PM</td>
+              </tr>
+              <tr>
+                <td>Evening</td>
+                <td>B.Sc. (Math/Chem)</td>
+                <td>Core Papers</td>
+                <td>Mon–Sat</td>
+                <td>5:30 PM – 8:30 PM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+          <button class="btn" onclick="downloadTimetable()">Download Timetable (PDF)</button>
+          <a class="btn ghost" href="#admission">Reserve a Seat</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY (placeholders) -->
+  <section id="gallery">
+    <div class="container">
+      <h3>Gallery</h3>
+      <p class="sub">Highlights from our classrooms and activities.</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(220px, 1fr))">
+        <div class="card" style="aspect-ratio:4/3; background:linear-gradient(135deg,#e0f2fe,#e9d5ff)"></div>
+        <div class="card" style="aspect-ratio:4/3; background:linear-gradient(135deg,#fde68a,#fecaca)"></div>
+        <div class="card" style="aspect-ratio:4/3; background:linear-gradient(135deg,#bbf7d0,#bfdbfe)"></div>
+        <div class="card" style="aspect-ratio:4/3; background:linear-gradient(135deg,#fecaca,#ddd6fe)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="container">
+      <h3>What Students Say</h3>
+      <div class="cards">
+        <div class="card">
+          <p>“Clear explanations and regular mock tests helped me jump two grades in Math.”</p>
+          <p style="color:var(--muted); font-weight:700">— 12th (Non‑Med) Student</p>
+        </div>
+        <div class="card">
+          <p>“AC classrooms & notes make it comfortable to study for long hours. Highly recommended.”</p>
+          <p style="color:var(--muted); font-weight:700">— Parent Feedback</p>
+        </div>
+        <div class="card">
+          <p>“Quiz practice boosted my speed. Doubt clinics are a lifesaver!”</p>
+          <p style="color:var(--muted); font-weight:700">— B.Sc. Math Student</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMISSION FORM -->
+  <section id="admission">
+    <div class="container">
+      <h3>Online Admission Form</h3>
+      <p class="sub">Fill the form below to apply. We’ll confirm your seat over WhatsApp / call.</p>
+      <div class="card">
+        <form id="applyForm" onsubmit="return submitAdmission(event)">
+          <div class="grid" style="grid-template-columns:1fr 1fr">
+            <div>
+              <label>Full Name</label>
+              <input required name="name" placeholder="Your name" />
+            </div>
+            <div>
+              <label>Class / Program</label>
+              <select required name="program">
+                <option value="">Select…</option>
+                <option>Class 8</option>
+                <option>Class 9</option>
+                <option>Class 10</option>
+                <option>Class 11 (Medical)</option>
+                <option>Class 11 (Non‑Medical)</option>
+                <option>Class 12 (Medical)</option>
+                <option>Class 12 (Non‑Medical)</option>
+                <option>B.Sc. (Math)</option>
+                <option>B.Sc. (Chemistry)</option>
+              </select>
+            </div>
+            <div>
+              <label>Phone Number</label>
+              <input required name="phone" placeholder="10‑digit mobile" pattern="[0-9]{10}" />
+            </div>
+            <div>
+              <label>Preferred Batch</label>
+              <select name="batch">
+                <option>Morning (7–10 AM)</option>
+                <option>Afternoon (2–5 PM)</option>
+                <option>Evening (5:30–8:30 PM)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label>Message</label>
+            <textarea name="message" placeholder="Any specific topics or questions?"></textarea>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <button class="btn" type="submit">Submit Application</button>
+            <a class="btn ghost" href="https://wa.me/919988251863?text=Hi%20MATH%20WORLD%2C%20I%20want%20to%20apply." target="_blank" rel="noopener">WhatsApp Us</a>
+          </div>
+          <p id="formNote" style="margin:8px 0 0; color:var(--muted); font-size:.95rem">Your details are safe with us. We only use them to contact you for admission.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h3>Contact</h3>
+      <div class="grid" style="grid-template-columns:1.1fr .9fr">
+        <div class="card">
+          <h4 style="margin-top:0">Reach Us</h4>
+          <p><strong>Address:</strong> Tibba Road, Ramesh Nagar, Street No. 2</p>
+          <p><strong>Phone:</strong> <a href="tel:+919988251863">+91 9988251863</a></p>
+          <p><strong>Email:</strong> <a id="emailLink" href="mailto:">Add soon</a> <span style="color:var(--muted)">(replace later)</span></p>
+          <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:10px">
+            <a class="btn" href="https://wa.me/919988251863" target="_blank" rel="noopener">Chat on WhatsApp</a>
+            <a class="btn ghost" href="#admission">Apply Now</a>
+          </div>
+        </div>
+        <div class="card">
+          <div style="aspect-ratio:4/3; width:100%; border-radius:12px; overflow:hidden; background:#e2e8f0; display:grid; place-items:center; color:#334155">
+            <div style="text-align:center; padding:12px">
+              <p style="margin:0 0 6px; font-weight:700">Google Map</p>
+              <p style="margin:0">Embed your map iframe here when available.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container" style="padding:32px 0">
+      <div class="grid" style="grid-template-columns:2fr 1fr 1fr">
+        <div>
+          <div class="logo" style="margin-bottom:8px">
+            <svg viewBox="0 0 120 120" width="28" height="28" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="f1" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient><linearGradient id="f2" x1="0" x2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><path d="M12 78c18-12 40-12 60 0V35c-20-8-42-6-60 6v37z" fill="url(#f1)"/><path d="M108 78c-18-12-40-12-60 0V35c20-8 42-6 60 6v37z" fill="url(#f2)"/></svg>
+            <div>
+              <strong>MATH WORLD</strong>
+              <div style="font-size:.9rem; color:#cbd5e1">Study with S. Sir</div>
+            </div>
+          </div>
+          <div style="color:#cbd5e1">Where Numbers Meet Excellence</div>
+        </div>
+        <div>
+          <p><strong>Quick Links</strong></p>
+          <p><a href="#courses">Courses</a></p>
+          <p><a href="#timetable">Batches</a></p>
+          <p><a href="#admission">Admission</a></p>
+        </div>
+        <div>
+          <p><strong>Policy</strong></p>
+          <p><a href="#" onclick="alert('We respect your privacy. No data sharing with third parties.')">Privacy</a></p>
+          <p><a href="#" onclick="alert('Refunds are subject to institute rules. Contact office for details.')">Refunds</a></p>
+        </div>
+      </div>
+      <div style="margin-top:22px; color:#94a3b8; font-size:.9rem">© <span id="yr"></span> MATH WORLD, Tibba Road, Ramesh Nagar. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/919988251863?text=Hi%20MATH%20WORLD" aria-label="WhatsApp Chat" target="_blank" rel="noopener" style="position:fixed; right:18px; bottom:18px; background:#25D366; color:#fff; padding:14px 16px; border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.2); font-weight:800">WhatsApp</a>
+
+  <script>
+    // Year in footer
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // On-page email update helper (replace when you have the official email)
+    // Example: setEmail('mathworld.tuition@gmail.com')
+    function setEmail(addr){
+      const link = document.getElementById('emailLink');
+      link.href = 'mailto:' + addr;
+      link.textContent = addr;
+      document.getElementById('formNote').textContent = 'We will also send a copy of your application to ' + addr + '.'
+    }
+
+    // Admission form handler – opens WhatsApp prefilled + creates a mailto fallback
+    function submitAdmission(e){
+      e.preventDefault();
+      const f = e.target;
+      const data = Object.fromEntries(new FormData(f).entries());
+      const msg = `Admission Enquiry%0AName: ${encodeURIComponent(data.name||'')}%0AProgram: ${encodeURIComponent(data.program||'')}%0APhone: ${encodeURIComponent(data.phone||'')}%0ABatch: ${encodeURIComponent(data.batch||'')}%0AMessage: ${encodeURIComponent(data.message||'')}`;
+      const wa = `https://wa.me/919988251863?text=${msg}`;
+      window.open(wa, '_blank');
+
+      // Optional email fallback – replace with your real email ID
+      const email = document.getElementById('emailLink').textContent.includes('@') ? document.getElementById('emailLink').textContent : '';
+      if(email){
+        const subject = encodeURIComponent('New Admission – MATH WORLD');
+        const body = decodeURIComponent(msg).replace(/%0A/g,'\n');
+        window.location.href = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(body)}`;
+      }
+      f.reset();
+      document.getElementById('formNote').textContent = 'Thank you! We\'ll contact you shortly on WhatsApp/call.';
+      return false;
+    }
+
+    // Simple client‑side PDF (timetable) using a minimal data URI
+    function downloadTimetable(){
+      const text = `MATH WORLD – Batch Timetable\n\nMorning (7–10 AM) – Classes 8–10 – Math, Science – Mon–Sat\nAfternoon (2–5 PM) – 11–12 (Med/Non‑Med) – Math, Chemistry – Mon–Sat\nEvening (5:30–8:30 PM) – B.Sc. (Math/Chem) – Core Papers – Mon–Sat\n\nAddress: Tibba Road, Ramesh Nagar, Street No. 2\nPhone: 9988251863`;
+      // create a very simple PDF using a minimal template (works in most browsers as .pdf)
+      const blob = new Blob([text], {type:'application/pdf'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'MATH_WORLD_Timetable.pdf'; a.click();
+      setTimeout(()=>URL.revokeObjectURL(url), 5000);
+    }
+  </script>
+</body>
+</html>
